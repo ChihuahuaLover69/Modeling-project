@@ -3,8 +3,15 @@
 This work is heavily based on *"An Agent-Based Model of Ant Colony Energy and Population Dynamics: Effects of
 Temperature and Food Fluctuation"* (Guo Xiaohui, 2014, ETSU). Values, proportions, and design decisions have, for the most part, been drawn from it.
 
-This project was powered by Deepseek V4-Pro
+## Authors
 
+- **Enrique Luviano Núñez**
+
+Final project for the Modeling and Simulation course, UNAM ENES Morelia.
+
+---
+
+*Developed with assistance from DeepSeek V3.*
 ## Model description
 
 The simulation models the energy and population dynamics of an ant colony with a
@@ -23,7 +30,7 @@ Key components:
   (as part of her metabolism, faithful to the paper), and only lays an egg when her
   reserve exceeds the energy cost of a larva.
 - **Natural (age-controlled) death**: workers are born as larvas and age until they die of old age.
-- **Emergency cannibalism**: ants will add to the reserve deseased colony members. Under mass mortality, the colony sacrifices larvae to
+- **Emergency cannibalism**: ants will add deceased colony members to the reserve. Under mass mortality, the colony sacrifices larvae to
   recover energy.
 
 ## Experimental method
@@ -36,7 +43,7 @@ Key components:
 | Replicates (seeds) | 10 per combination |
 
 Factorial design: 4 × 3 × 3 = 36 combinations × 10 replicates = **360 simulations**
-of **one year** (365 days = 52 560 ticks), each with a distinct (reproducible) seed.
+of **one year** (365 days = 52,560 ticks), each with a distinct (reproducible) seed.
 
 ## Results
 
