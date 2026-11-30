@@ -3,6 +3,8 @@
 This work is heavily based on *"An Agent-Based Model of Ant Colony Energy and Population Dynamics: Effects of
 Temperature and Food Fluctuation"* (Guo Xiaohui, 2014, ETSU). Values, proportions, and design decisions have, for the most part, been drawn from it.
 
+This project was powered by Deepseek V4-Pro
+
 ## Model description
 
 The simulation models the energy and population dynamics of an ant colony with a
