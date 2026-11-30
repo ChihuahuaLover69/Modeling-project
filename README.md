@@ -1,8 +1,7 @@
 # Ant Hill Simulation — Statistical Analysis
 
-Agent-based model of an ant colony, inspired by the master's thesis
-*"An Agent-Based Model of Ant Colony Energy and Population Dynamics: Effects of
-Temperature and Food Fluctuation"* (Guo Xiaohui, 2014, ETSU).
+This work is heavily based on *"An Agent-Based Model of Ant Colony Energy and Population Dynamics: Effects of
+Temperature and Food Fluctuation"* (Guo Xiaohui, 2014, ETSU). Values, proportions, and design decisions have, for the most part, been drawn from it.
 
 ## Model description
 
@@ -13,18 +12,16 @@ The simulation models the energy and population dynamics of an ant colony with a
 Key components:
 
 - **Metabolism (MTE)**: energy consumption depends on temperature according to the
-  Metabolic Theory of Ecology, with a cold-stress correction.
+  Metabolic Theory of Ecology.
 - **Foraging**: active workers gather food during the day, proportional to seasonal
-  availability and temperature. The foraging rate is calibrated so that summer is
-  genuinely in surplus (the colony banks a winter reserve).
+  availability and temperature.
+- **Day/Night Cycle**: foragers will stop working during night.
+- **Dynamic Temperature**: temperature will vary depending on the hour of the day and season of the year.
 - **Reproductive reserve (*fat body*)**: the queen accumulates body fat continuously
   (as part of her metabolism, faithful to the paper), and only lays an egg when her
-  reserve exceeds the energy cost of a larva. The fattening rate is attenuated
-  smoothly — never fully halted — by the colony's reserve buffer.
-- **Natural (age-controlled) death**: workers die of old age with a lifespan that
-  follows a Normal distribution N(μ = 19008, σ = 2000) ticks (~132 days ≈ 4.4 months,
-  from Calabi & Porter 1989).
-- **Emergency cannibalism**: under mass mortality, the colony sacrifices larvae to
+  reserve exceeds the energy cost of a larva.
+- **Natural (age-controlled) death**: workers are born as larvas and age until they die of old age.
+- **Emergency cannibalism**: ants will add to the reserve deseased colony members. Under mass mortality, the colony sacrifices larvae to
   recover energy.
 
 ## Experimental method
@@ -37,7 +34,7 @@ Key components:
 | Replicates (seeds) | 10 per combination |
 
 Factorial design: 4 × 3 × 3 = 36 combinations × 10 replicates = **360 simulations**
-of one year (365 days = 52 560 ticks), each with a distinct (reproducible) seed.
+of **one year** (365 days = 52 560 ticks), each with a distinct (reproducible) seed.
 
 ## Results
 
@@ -129,11 +126,7 @@ climates (tropical/arid) being harsher than temperate/wintry — consistent with
 2. **Temperature matters, especially in interaction with food**: warm climates
    (tropical/arid) reduce population and raise extinction risk, while wintry climates
    conserve energy and sustain colonies. This confirms hypothesis H1.
-3. **Natural (age-controlled) death introduces generational turnover**, so sustained
-   reproduction — not initial size — drives long-term viability (initial population
-   even shows a slight negative effect, because a larger cohort ages out faster).
-4. The reproductive reserve (*fat body*) reaches much higher values in food-rich
-   environments, validating the "reserve first, then reproduce" mechanism.
+
 
 ## How to reproduce
 
@@ -141,15 +134,12 @@ climates (tropical/arid) being harsher than temperate/wintry — consistent with
 # Build
 gcc -o anthill anthill.c -lm
 
-# One reproducible run with explicit parameters
-./anthill --seed 1 --temp TEMPLADO --food ESTANDAR --workers 200 --larvae 20 --days 365 --csv --quiet
+# Interactive menu
+./anthill
 
 # Full sweep (requires R with ggplot2)
 bash results/run_experiments.sh
 Rscript results/analisis.R
-
-# Interactive menu
-./anthill
 ```
 
 ## Files
